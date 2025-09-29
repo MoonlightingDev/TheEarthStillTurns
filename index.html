@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kristina Kopychynski - Astronomy Education PhD Student</title>
+    <title>Kristina Kopychynski - Astronomy Education Researcher</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -12,10 +12,11 @@
             padding: 0;
             background-color: #1a1a1a;
             color: #f4f4f4;
+            line-height: 1.6;
         }
         header {
             background: #111;
-            padding: 1rem 0;
+            padding: 1.5rem 0;
             text-align: center;
         }
         header h1 {
@@ -29,17 +30,25 @@
             color: #f4f4f4;
             text-decoration: none;
             margin: 0 1rem;
+            font-weight: 500;
         }
         nav a:hover {
             text-decoration: underline;
         }
         .content {
-            max-width: 800px;
+            max-width: 900px;
             margin: 2rem auto;
             padding: 0 1rem;
         }
         section {
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
+        }
+        h2 {
+            border-bottom: 2px solid #444;
+            padding-bottom: 0.5rem;
+        }
+        ul {
+            margin-left: 1.5rem;
         }
         footer {
             text-align: center;
@@ -49,12 +58,55 @@
             bottom: 0;
             width: 100%;
         }
+        .highlight {
+            color: #ffcc66;
+            font-weight: bold;
+        }
+        /* Timeline styles */
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+            padding-left: 40px;
+            border-left: 3px solid #ffcc66;
+        }
+        .timeline-event {
+            margin-bottom: 2rem;
+            position: relative;
+            cursor: pointer;
+        }
+        .timeline-event::before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background-color: #ffcc66;
+            border-radius: 50%;
+        }
+        .timeline-event h4 {
+            margin: 0;
+            color: #ffcc66;
+        }
+        .timeline-content {
+            max-height: 0;
+            overflow: hidden;
+            margin-top: 0.5rem;
+            padding: 0 1rem;
+            background-color: #222;
+            border-radius: 6px;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+        .timeline-event.active .timeline-content {
+            max-height: 200px; /* enough to show content */
+            padding: 0.5rem 1rem;
+        }
     </style>
 </head>
 <body>
     <header>
         <h1>Kristina Kopychynski</h1>
-        <p>Astronomy Education PhD Student | Exploring the Universe</p>
+        <p>Astronomy Education PhD Student | Improving Astronomy Access in Regional Schools</p>
         <nav>
             <a href="#about">About Me</a>
             <a href="#research">Research</a>
@@ -66,37 +118,91 @@
     <div class="content">
         <section id="about">
             <h2>About Me</h2>
-            <p>Hello! I am Kristina, a PhD student in astronomy education at [Your Institution]. My research focuses on [brief description of your research focus, e.g., "studying exoplanet atmospheres and their chemical compositions"].</p>
+            <p>Hello! I am Kristina, a PhD student researching astronomy education with a focus on bridging the educational gap between metropolitan and regional/remote Australian schools. My work explores how tailored teaching resources and participatory research methods can make astronomy more accessible and engaging for students in distant communities.</p>
         </section>
 
         <section id="research">
-            <h2>Research</h2>
-            <p>I am particularly interested in [specific areas of research, e.g., "spectroscopy, planetary formation, and the search for life beyond Earth"]. My current projects include:</p>
+            <h2>Research Proposal Summary</h2>
+
+            <h3>Overview</h3>
+            <p>Regional and remote Australian schools face significant gaps in astronomy education programs and resources. Traditional models often create resources before consulting educators, which can lead to limited engagement. My research proposes a <span class="highlight">feedback-first methodology</span>, where teachers and students guide the development of astronomy resources, ensuring they are relevant and effective.</p>
+
+            <h3>Research Aims & Questions</h3>
             <ul>
-                <li>[Project 1: Brief description]</li>
-                <li>[Project 2: Brief description]</li>
-                <li>[Project 3: Brief description]</li>
+                <li><strong>Phase 1:</strong> Identifying barriers and enablers in teaching astronomy.
+                    <ul>
+                        <li>RQ1: What barriers and enablers influence the teaching of astronomy in secondary schools?</li>
+                        <li>RQ2: What recommendations can guide the development of astronomy teaching resources?</li>
+                    </ul>
+                </li>
+                <li><strong>Phase 2:</strong> Development and trial of astronomy teaching resources.
+                    <ul>
+                        <li>RQ3: To what extent do the teacher-identified resources enable astronomy teaching?</li>
+                        <li>RQ4: How do students engage with the astronomy teaching resources?</li>
+                    </ul>
+                </li>
             </ul>
+
+            <h3>Methodology</h3>
+            <p>The study uses a <span class="highlight">convergent parallel mixed methods design</span> with both quantitative and qualitative approaches:</p>
+            <ul>
+                <li>Teacher surveys (5-point Likert scale) and follow-up interviews with ~100 teachers in New South Wales.</li>
+                <li>Development of astronomy resources informed by teacher feedback.</li>
+                <li>Classroom trials assessed via observations, interviews, and student surveys.</li>
+                <li>Quantitative data analyzed with SPSS; qualitative insights derived from descriptive phenomenology.</li>
+            </ul>
+
+            <h3>Timeline</h3>
+            <div class="timeline">
+                <div class="timeline-event">
+                    <h4>Phase 1: Identifying Barriers & Enablers</h4>
+                    <div class="timeline-content">
+                        <p>Conduct teacher surveys and interviews to explore factors influencing astronomy teaching in secondary schools.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <h4>Phase 2: Resource Development</h4>
+                    <div class="timeline-content">
+                        <p>Create astronomy teaching resources guided by teacher recommendations.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <h4>Phase 2: Classroom Trials</h4>
+                    <div class="timeline-content">
+                        <p>Evaluate resources through classroom observations, student surveys, and teacher feedback.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <h4>Analysis & Reporting</h4>
+                    <div class="timeline-content">
+                        <p>Analyze data (SPSS + qualitative methods) and publish findings to support improved astronomy education.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section id="publications">
             <h2>Publications</h2>
-            <ul>
-                <li><strong>[Title of Paper 1]</strong> - [Journal Name], [Year]. <a href="[link to paper]" target="_blank">Read more</a></li>
-                <li><strong>[Title of Paper 2]</strong> - [Journal Name], [Year]. <a href="[link to paper]" target="_blank">Read more</a></li>
-                <li><strong>[Title of Paper 3]</strong> - [Journal Name], [Year]. <a href="[link to paper]" target="_blank">Read more</a></li>
-            </ul>
+            <p>Publications are currently in progress as part of my doctoral research. Please check back soon for updates.</p>
         </section>
 
         <section id="contact">
             <h2>Contact</h2>
             <p>Feel free to reach out via email at <a href="mailto:yourname@example.com">yourname@example.com</a>.</p>
-            <p>Follow me on <a href="[your LinkedIn link]" target="_blank">LinkedIn</a> and <a href="[your Twitter link]" target="_blank">Twitter</a>.</p>
+            <p>Follow me on <a href="#" target="_blank">LinkedIn</a> and <a href="#" target="_blank">Twitter</a>.</p>
         </section>
     </div>
 
     <footer>
-        <p>&copy; [Year] [Your Name]. All rights reserved.</p>
+        <p>&copy; 2025 Kristina Kopychynski. All rights reserved.</p>
     </footer>
+
+    <script>
+        document.querySelectorAll('.timeline-event').forEach(event => {
+            event.addEventListener('click', () => {
+                event.classList.toggle('active');
+            });
+        });
+    </script>
 </body>
 </html>
