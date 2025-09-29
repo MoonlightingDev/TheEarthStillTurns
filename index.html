@@ -66,7 +66,7 @@
         .timeline {
             position: relative;
             margin: 2rem 0;
-            padding-left: 40px;
+            padding-left: 70px; /* extra space for dots */
             border-left: 3px solid #ffcc66;
         }
         .timeline-event {
@@ -77,7 +77,7 @@
         .timeline-event::before {
             content: "";
             position: absolute;
-            left: -10px;
+            left: -37px; /* dots to the far left */
             top: 5px;
             width: 16px;
             height: 16px;
@@ -85,7 +85,7 @@
             border-radius: 50%;
         }
         .timeline-event h4 {
-            margin: 0;
+            margin: 0 0 0.3rem 0;
             color: #ffcc66;
         }
         .timeline-content {
@@ -98,7 +98,7 @@
             transition: max-height 0.5s ease, padding 0.3s ease;
         }
         .timeline-event.active .timeline-content {
-            max-height: 200px; /* enough to show content */
+            max-height: 200px;
             padding: 0.5rem 1rem;
         }
     </style>
@@ -106,19 +106,18 @@
 <body>
     <header>
         <h1>Kristina Kopychynski</h1>
-        <p>Astronomy Education PhD Student | Improving Astronomy Access in Regional Schools</p>
+        <p>Astronomy Education Researcher | Improving Astronomy Access in Regional Schools</p>
         <nav>
             <a href="#about">About Me</a>
             <a href="#research">Research</a>
             <a href="#publications">Publications</a>
-            <a href="#contact">Contact</a>
         </nav>
     </header>
 
     <div class="content">
         <section id="about">
             <h2>About Me</h2>
-            <p>Hello! I am Kristina, a PhD student researching astronomy education with a focus on bridging the educational gap between metropolitan and regional/remote Australian schools. My work explores how tailored teaching resources and participatory research methods can make astronomy more accessible and engaging for students in distant communities.</p>
+            <p>Hello! I am Kristina, a researcher in astronomy education with a focus on bridging the educational gap between metropolitan and regional/remote Australian schools. My work explores how tailored teaching resources and participatory research methods can make astronomy more accessible and engaging for students in distant communities.</p>
         </section>
 
         <section id="research">
@@ -184,12 +183,6 @@
         <section id="publications">
             <h2>Publications</h2>
             <p>Publications are currently in progress as part of my doctoral research. Please check back soon for updates.</p>
-        </section>
-
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>Feel free to reach out via email at <a href="mailto:yourname@example.com">yourname@example.com</a>.</p>
-            <p>Follow me on <a href="#" target="_blank">LinkedIn</a> and <a href="#" target="_blank">Twitter</a>.</p>
         </section>
     </div>
 
