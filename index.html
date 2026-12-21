@@ -4,120 +4,306 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kristina Kopychynski - Astronomy Education Researcher</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Doctoral research by Kristina Kopychynski bridging the gap in astronomy education for regional and remote Australian secondary schools through co-designed teaching resources.">
+
+    <!-- Open Graph / Social Sharing Metadata -->
+    <meta property="og:title" content="Kristina Kopychynski | Astronomy Education Researcher">
+    <meta property="og:description" content="Improving astronomy access in regional and remote Australian schools through teacher-guided, feedback-first teaching resources.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://theearthstillturns.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-dark: #141414;
+            --bg-surface: #1e1e1e;
+            --bg-card: #262626;
+            --text-main: #f4f4f4;
+            --text-muted: #b8b8b8;
+            --accent: #ffcc66;
+            --accent-hover: #ffd98a;
+            --border-color: #383838;
+            --status-progress: #3b82f6;
+            --status-upcoming: #6b7280;
+            --status-done: #22c55e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Roboto', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #1a1a1a;
-            color: #f4f4f4;
-            line-height: 1.6;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.65;
         }
+
         header {
-            background: #111;
-            padding: 1.5rem 0;
+            background: #0d0d0d;
+            border-bottom: 1px solid var(--border-color);
+            padding: 2.5rem 1rem 1.5rem;
             text-align: center;
         }
+
         header h1 {
             margin: 0;
-            font-size: 2.5rem;
+            font-size: 2.4rem;
+            letter-spacing: 0.5px;
         }
-        nav {
-            margin: 1rem 0;
+
+        header p.subtitle {
+            margin: 0.5rem 0 0;
+            color: var(--text-muted);
+            font-size: 1.05rem;
         }
-        nav a {
-            color: #f4f4f4;
-            text-decoration: none;
-            margin: 0 1rem;
+
+        header p.tagline {
+            max-width: 650px;
+            margin: 0.75rem auto 1.25rem;
+            color: var(--accent);
+            font-size: 0.98rem;
             font-weight: 500;
         }
-        nav a:hover {
-            text-decoration: underline;
+
+        nav {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 1.25rem;
         }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            outline: none;
+        }
+
         .content {
             max-width: 900px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
         }
+
         section {
-            margin-bottom: 3rem;
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 1.5rem;
         }
+
         h2 {
-            border-bottom: 2px solid #444;
+            border-bottom: 2px solid var(--border-color);
             padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
         }
+
+        h3 {
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+
         ul {
-            margin-left: 1.5rem;
+            margin-left: 1.25rem;
+            padding-left: 0.5rem;
         }
-        footer {
-            text-align: center;
-            padding: 1rem 0;
-            background: #111;
-            position: relative;
-            bottom: 0;
-            width: 100%;
+
+        li {
+            margin-bottom: 0.4rem;
         }
+
         .highlight {
-            color: #ffcc66;
-            font-weight: bold;
+            color: var(--accent);
+            font-weight: 700;
         }
+
         /* Timeline styles */
         .timeline {
             position: relative;
-            margin: 2rem 0;
-            padding-left: 70px; /* extra space for dots */
-            border-left: 3px solid #ffcc66;
+            margin: 1.75rem 0;
+            padding-left: 40px;
+            border-left: 3px solid var(--accent);
         }
+
         .timeline-event {
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             position: relative;
-            cursor: pointer;
         }
+
         .timeline-event::before {
             content: "";
             position: absolute;
-            left: -37px; /* dots to the far left */
-            top: 5px;
+            left: -49.5px;
+            top: 8px;
             width: 16px;
             height: 16px;
-            background-color: #ffcc66;
+            background-color: var(--accent);
+            border: 3px solid var(--bg-dark);
             border-radius: 50%;
+            box-sizing: border-box;
         }
-        .timeline-event h4 {
-            margin: 0 0 0.3rem 0;
-            color: #ffcc66;
+
+        .timeline-toggle {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            color: var(--accent);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            transition: background-color 0.2s, border-color 0.2s;
         }
+
+        .timeline-toggle:hover,
+        .timeline-toggle:focus {
+            background-color: var(--bg-card);
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            color: #fff;
+        }
+
+        .badge-progress { background-color: var(--status-progress); }
+        .badge-upcoming { background-color: var(--status-upcoming); }
+        .badge-done { background-color: var(--status-done); }
+
         .timeline-content {
             max-height: 0;
             overflow: hidden;
-            margin-top: 0.5rem;
+            margin-top: 0;
             padding: 0 1rem;
-            background-color: #222;
-            border-radius: 6px;
-            transition: max-height 0.5s ease, padding 0.3s ease;
+            background-color: var(--bg-card);
+            border-radius: 0 0 6px 6px;
+            transition: max-height 0.35s ease, padding 0.3s ease;
         }
+
         .timeline-event.active .timeline-content {
-            max-height: 200px;
-            padding: 0.5rem 1rem;
+            max-height: 220px;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-top: none;
+        }
+
+        .timeline-content p {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        /* CTA / Contact Card */
+        .cta-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            padding: 1.5rem;
+        }
+
+        .cta-card p {
+            margin-top: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #111;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.65rem 1.25rem;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            background-color: var(--accent-hover);
+        }
+
+        .profile-links {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .profile-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px dotted var(--accent);
+        }
+
+        .profile-links a:hover {
+            color: var(--accent-hover);
+            border-bottom-style: solid;
+        }
+
+        .meta-note {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: #0d0d0d;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
     <header>
         <h1>Kristina Kopychynski</h1>
-        <p>Astronomy Education Researcher | Improving Astronomy Access in Regional Schools</p>
-        <nav>
+        <p class="subtitle">Astronomy Education Researcher | Improving Astronomy Access in Regional Schools</p>
+        <p class="tagline">Co-designed, ready-to-use astronomy lessons shaped by NSW classroom feedback.</p>
+        <nav aria-label="Main navigation">
             <a href="#about">About Me</a>
             <a href="#research">Research</a>
-            <a href="#publications">Publications</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#outputs">Outputs &amp; Updates</a>
+            <a href="#participate">Get Involved</a>
         </nav>
     </header>
 
-    <div class="content">
+    <main class="content">
         <section id="about">
             <h2>About Me</h2>
-            <p>Hello! I am Kristina, a researcher in astronomy education with a focus on bridging the educational gap between metropolitan and regional/remote Australian schools. My work explores how tailored teaching resources and participatory research methods can make astronomy more accessible and engaging for students in distant communities.</p>
+            <p>Hello! I am Kristina, a doctoral researcher in astronomy education with a focus on bridging the educational gap between metropolitan and regional/remote Australian schools. My work explores how tailored teaching resources and participatory research methods can make astronomy more accessible and engaging for students in distant communities.</p>
         </section>
 
         <section id="research">
@@ -126,18 +312,18 @@
             <h3>Overview</h3>
             <p>Regional and remote Australian schools face significant gaps in astronomy education programs and resources. Traditional models often create resources before consulting educators, which can lead to limited engagement. My research proposes a <span class="highlight">feedback-first methodology</span>, where teachers and students guide the development of astronomy resources, ensuring they are relevant and effective.</p>
 
-            <h3>Research Aims & Questions</h3>
+            <h3>Research Aims &amp; Questions</h3>
             <ul>
                 <li><strong>Phase 1:</strong> Identifying barriers and enablers in teaching astronomy.
                     <ul>
-                        <li>RQ1: What barriers and enablers influence the teaching of astronomy in secondary schools?</li>
-                        <li>RQ2: What recommendations can guide the development of astronomy teaching resources?</li>
+                        <li><strong>RQ1:</strong> What barriers and enablers influence the teaching of astronomy in secondary schools?</li>
+                        <li><strong>RQ2:</strong> What recommendations can guide the development of astronomy teaching resources?</li>
                     </ul>
                 </li>
                 <li><strong>Phase 2:</strong> Development and trial of astronomy teaching resources.
                     <ul>
-                        <li>RQ3: To what extent do the teacher-identified resources enable astronomy teaching?</li>
-                        <li>RQ4: How do students engage with the astronomy teaching resources?</li>
+                        <li><strong>RQ3:</strong> To what extent do the teacher-identified resources enable astronomy teaching?</li>
+                        <li><strong>RQ4:</strong> How do students engage with the astronomy teaching resources?</li>
                     </ul>
                 </li>
             </ul>
@@ -150,50 +336,88 @@
                 <li>Classroom trials assessed via observations, interviews, and student surveys.</li>
                 <li>Quantitative data analyzed with SPSS; qualitative insights derived from descriptive phenomenology.</li>
             </ul>
+        </section>
 
-            <h3>Timeline</h3>
+        <section id="timeline">
+            <h2>Project Timeline</h2>
+            <p class="meta-note">Select a phase below to view details.</p>
             <div class="timeline">
-                <div class="timeline-event">
-                    <h4>Phase 1: Identifying Barriers & Enablers</h4>
+                <div class="timeline-event active">
+                    <button class="timeline-toggle" aria-expanded="true">
+                        <span>Phase 1: Identifying Barriers &amp; Enablers</span>
+                        <span class="badge badge-progress">In Progress</span>
+                    </button>
                     <div class="timeline-content">
                         <p>Conduct teacher surveys and interviews to explore factors influencing astronomy teaching in secondary schools.</p>
                     </div>
                 </div>
                 <div class="timeline-event">
-                    <h4>Phase 2: Resource Development</h4>
+                    <button class="timeline-toggle" aria-expanded="false">
+                        <span>Phase 2A: Resource Development</span>
+                        <span class="badge badge-upcoming">Upcoming</span>
+                    </button>
                     <div class="timeline-content">
-                        <p>Create astronomy teaching resources guided by teacher recommendations.</p>
+                        <p>Create practical astronomy teaching resources directly guided by teacher recommendations from Phase 1.</p>
                     </div>
                 </div>
                 <div class="timeline-event">
-                    <h4>Phase 2: Classroom Trials</h4>
+                    <button class="timeline-toggle" aria-expanded="false">
+                        <span>Phase 2B: Classroom Trials</span>
+                        <span class="badge badge-upcoming">Upcoming</span>
+                    </button>
                     <div class="timeline-content">
-                        <p>Evaluate resources through classroom observations, student surveys, and teacher feedback.</p>
+                        <p>Evaluate the co-designed resources through classroom observations, student surveys, and teacher feedback.</p>
                     </div>
                 </div>
                 <div class="timeline-event">
-                    <h4>Analysis & Reporting</h4>
+                    <button class="timeline-toggle" aria-expanded="false">
+                        <span>Phase 3: Analysis &amp; Reporting</span>
+                        <span class="badge badge-upcoming">Upcoming</span>
+                    </button>
                     <div class="timeline-content">
-                        <p>Analyze data (SPSS + qualitative methods) and publish findings to support improved astronomy education.</p>
+                        <p>Analyze data (SPSS + descriptive phenomenology) and publish findings to support improved astronomy education.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="publications">
-            <h2>Publications</h2>
-            <p>Publications are currently in progress as part of my doctoral research. Please check back soon for updates.</p>
+        <section id="outputs">
+            <h2>Outputs &amp; Updates</h2>
+            <p>Publications, conference presentations, and classroom resources are currently in progress as part of my doctoral research. Check back soon for updates on findings and upcoming educator workshops.</p>
         </section>
-    </div>
+
+        <section id="participate">
+            <h2>Get Involved &amp; Contact</h2>
+            <div class="cta-card">
+                <p><strong>Teach secondary science in regional or remote NSW?</strong> Register your interest to take part in Phase 1 surveys and interviews, or to trial co-designed astronomy resources in your classroom during Phase 2B.</p>
+                <!-- Replace with your real email address -->
+                <a class="btn" href="mailto:contact@theearthstillturns.com?subject=Astronomy%20Education%20Research%20Inquiry">Get in Touch</a>
+
+                <div class="profile-links">
+                    <!-- Update href values with actual profile URLs -->
+                    <a href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+                    <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+                <p class="meta-note">Institutional affiliation and Human Research Ethics Committee (HREC) approval details can be added here prior to participant recruitment.</p>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2025 Kristina Kopychynski. All rights reserved.</p>
+        <p>&copy; <span id="year">2026</span> Kristina Kopychynski. All rights reserved.</p>
     </footer>
 
     <script>
-        document.querySelectorAll('.timeline-event').forEach(event => {
-            event.addEventListener('click', () => {
-                event.classList.toggle('active');
+        // Automatically keep copyright year current
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Accessible timeline accordion toggle
+        document.querySelectorAll('.timeline-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const eventItem = button.closest('.timeline-event');
+                const isActive = eventItem.classList.toggle('active');
+                button.setAttribute('aria-expanded', isActive);
             });
         });
     </script>
